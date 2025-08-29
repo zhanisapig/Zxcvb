@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>官方 LINE 分享頁</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 20px 30px 30px 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+        /* 名片區塊 */
+        .business-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 10px;
+        }
+        .business-card img {
+            border-radius: 12px;
+            object-fit: cover;
+        }
+        .card-left {
+            flex: 1;
+            text-align: left;
+        }
+        h1 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .service-card {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 12px 0;
+            font-size: 16px;
+            color: #000000; /* 黑色文字 */
+        }
+        .service-card span {
+            font-size: 28px;
+        }
+        .airport { background-color: #ff6b6b; }      
+        .driver { background-color: #1e90ff; }       
+        .car { background-color: #ffa500; }          
+        .shopping { background-color: #32cd32; }     
+        .tour { background-color: #ff6b6b; }         
+
+        .share-button {
+            display: block;
+            width: 100%;
+            padding: 18px 0;
+            margin: 15px 0;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 12px;
+            color: #fff;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .line-button { background-color: #00c300; }
+        .line-button:hover { background-color: #009900; }
+
+        .copy-button { background-color: #1e90ff; }
+        .copy-button:hover { background-color: #187bcd; }
+
+        p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        @media (max-width: 400px) {
+            .service-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .service-card span { font-size: 24px; }
+            .share-button { font-size: 16px; padding: 15px 0; }
+            .business-card {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- 名片 + QR Code -->
+        <div class="business-card">
+            <img src="https://i.postimg.cc/T2z63VsZ/IMG-4040.jpg" alt="名片" width="150">
+            <img src="https://i.postimg.cc/d01XB3X2/IMG-4018.png" alt="LINE QR Code" width="120">
+        </div>
+
+        <h1>💬 分享我的官方 LINE</h1>
+
+        <div class="service-card airport">
+            <span>✈️</span>
+            <p>機場接送：視距離及車型而定</p>
+        </div>
+
+        <div class="service-card driver">
+            <span>🚗</span>
+            <p>酒後代駕：依路程與需求計價</p>
+        </div>
+
+        <div class="service-card car">
+            <span>🚌</span>
+            <p>包車服務 / 行程安排：視行程長短及人數而定</p>
+        </div>
+
+        <div class="service-card shopping">
+            <span>🛒</span>
+            <p>代購服務：視距離及商品而定</p>
+        </div>
+
+        <div class="service-card tour">
+            <span>📅</span>
+            <p>行程安排：依需求規劃行程與時間</p>
+        </div>
+
+        <a href="https://lin.ee/7HYZkdM" target="_blank" class="share-button line-button">
+            立即打開 LINE
+        </a>
+        <button class="share-button copy-button" onclick="copyLink()">
+            複製連結
+        </button>
+
+        <p>打開 LINE 或掃描 QR Code 即可加好友！</p>
+    </div>
+
+    <script>
+        function copyLink() {
+            const link = "https://lin.ee/7HYZkdM";
+            navigator.clipboard.writeText(link).then(() => {
+                alert("已複製官方 LINE 連結，可分享給好友！");
+            });
+        }
+    </script>
+</body>
+</html>
